@@ -30,9 +30,9 @@ DOCUMENT:
 
 Return ONLY valid JSON matching the schema exactly. Use null for missing fields."""
 
-    r = client.messages.create(model="claude-sonnet-4-20250514", max_tokens=2000,
+    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=2000,
         messages=[{"role": "user", "content": prompt}])
-    raw = r.content[0].text.strip()
+    raw = next(b.text for b in r.content if b.type == "text").strip()
     if raw.startswith("```"):
         raw = raw.split("```")[1]
         if raw.startswith("json"): raw = raw[4:]
@@ -57,9 +57,9 @@ Provide:
 
 Be specific with numbers and facts."""
 
-    r = client.messages.create(model="claude-sonnet-4-20250514", max_tokens=2000,
+    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=2000,
         messages=[{"role": "user", "content": prompt}])
-    return r.content[0].text
+    return next(b.text for b in r.content if b.type == "text")
 
 SCHEMAS = {
     "annual_report": {

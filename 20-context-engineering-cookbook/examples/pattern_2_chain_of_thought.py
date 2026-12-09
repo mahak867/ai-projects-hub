@@ -40,11 +40,11 @@ After your reasoning, provide a final JSON:
 {{"recommendation": "BUY|HOLD|SELL", "confidence": 0-100, "target_horizon": "string", "summary": "string"}}"""
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=1000,
         messages=[{"role": "user", "content": prompt}],
     )
-    return {"full_response": response.content[0].text}
+    return {"full_response": next(b.text for b in response.content if b.type == "text")}
 
 
 def main():

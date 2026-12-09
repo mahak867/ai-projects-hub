@@ -37,12 +37,12 @@ def generate_market_commentary(topic: str) -> str:
     system = f"You are a financial educator writing for retail investors in India.\n\n{CONSTITUTION}"
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=600,
         system=system,
         messages=[{"role": "user", "content": f"Write a 150-word market commentary on: {topic}"}],
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 
 def main():

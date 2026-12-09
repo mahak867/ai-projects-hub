@@ -1,7 +1,10 @@
 """
 Claude Computer Use Demo
 Shows how to use Claude's computer use capability with practical examples.
-Note: Uses claude-sonnet-4-5 with computer-use-2024-10-22 beta header.
+Note: Uses claude-sonnet-5-5 with the GA computer toolset (computer_toolset_20260801,
+no beta header). Claude calls member tools (screenshot, left_click, type, ...) as
+separate tool_use blocks; every tool_result must echo toolset_name="computer".
+Only screenshots are real here; all other computer actions are simulated.
 """
 import anthropic
 import base64
@@ -48,44 +51,53 @@ def run_bash(command: str) -> str:
     result = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=10)
     return result.stdout + result.stderr
 
+def handle_tool_call(tc) -> dict:
+    """Build the tool_result for one tool_use block."""
+    result = {"type": "tool_result", "tool_use_id": tc.id}
+
+    if tc.name not in ("bash", "str_replace_based_edit_tool"):
+        # Computer toolset member. The action is the block's name (screenshot, left_click, ...), not input["action"].
+        result["toolset_name"] = "computer"
+        if tc.name in ("screenshot", "zoom"):
+            result["content"] = [{
+                "type": "image",
+                "source": {"type": "base64", "media_type": "image/png", "data": take_screenshot()},
+            }]
+        else:
+            result["content"] = f"OK (action {tc.name} simulated)"
+    elif tc.name == "bash":
+        result["content"] = run_bash(tc.input.get("command", ""))
+    else:
+        result["content"] = f"Editor action {tc.input.get('command', '')} on {tc.input.get('path', '')} simulated"
+    return result
+
+
 def computer_use_task(task: str, max_iterations: int = 10) -> str:
     """Run a computer use task with tool loop"""
     print(f"\n🖥️  Computer Use Task: {task}")
     
     tools = [
-        {
-            "type": "computer_20241022",
-            "name": "computer",
-            "display_width_px": 1280,
-            "display_height_px": 720,
-            "display_number": 1,
-        },
-        {
-            "type": "bash_20241022",
-            "name": "bash",
-        },
-        {
-            "type": "text_editor_20241022",
-            "name": "str_replace_editor",
-        }
+        # Computer toolset: no name, no display size, no beta header.
+        {"type": "computer_toolset_20260801"},
+        {"type": "bash_20250124", "name": "bash"},
+        {"type": "text_editor_20250728", "name": "str_replace_based_edit_tool"},
     ]
-    
+
     messages = [{"role": "user", "content": task}]
     
     for i in range(max_iterations):
-        response = client.beta.messages.create(
-            model="claude-sonnet-4-5",
+        response = client.messages.create(
+            model="claude-sonnet-5-5",
             max_tokens=4096,
             tools=tools,
             messages=messages,
-            betas=["computer-use-2024-10-22"],
         )
         
         print(f"  Iteration {i+1}: stop_reason={response.stop_reason}")
         
         if response.stop_reason == "end_turn":
             for block in response.content:
-                if hasattr(block, "text"):
+                if block.type == "text":
                     return block.text
             return "Task completed"
         
@@ -99,32 +111,8 @@ def computer_use_task(task: str, max_iterations: int = 10) -> str:
         for tc in tool_calls:
             print(f"    Tool: {tc.name}({list(tc.input.keys())})")
             
-            if tc.name == "computer":
-                action = tc.input.get("action")
-                if action == "screenshot":
-                    screenshot = take_screenshot()
-                    result = {
-                        "type": "tool_result",
-                        "tool_use_id": tc.id,
-                        "content": [{
-                            "type": "image",
-                            "source": {"type": "base64", "media_type": "image/png", "data": screenshot}
-                        }]
-                    }
-                else:
-                    result = {"type": "tool_result", "tool_use_id": tc.id, "content": f"Action {action} simulated"}
-                tool_results.append(result)
-            
-            elif tc.name == "bash":
-                cmd = tc.input.get("command", "")
-                output = run_bash(cmd)
-                tool_results.append({"type": "tool_result", "tool_use_id": tc.id, "content": output})
-            
-            elif tc.name == "str_replace_editor":
-                cmd = tc.input.get("command", "")
-                path = tc.input.get("path", "")
-                tool_results.append({"type": "tool_result", "tool_use_id": tc.id, "content": f"Editor action {cmd} on {path} simulated"})
-        
+            tool_results.append(handle_tool_call(tc))
+
         messages.append({"role": "user", "content": tool_results})
     
     return "Max iterations reached"

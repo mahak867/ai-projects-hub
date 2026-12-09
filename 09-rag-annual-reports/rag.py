@@ -144,7 +144,7 @@ def query(question: str, companies: list[str] = None, years: list[str] = None,
     context = "\n\n---\n\n".join(context_parts)
     
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=1500,
         system="""You are a financial analyst expert on Indian companies. 
 Answer questions based ONLY on the provided annual report excerpts.
@@ -163,7 +163,7 @@ Provide a detailed, accurate answer citing specific companies and years."""
         }]
     )
     
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 def main():
     parser = argparse.ArgumentParser(description="RAG over NSE Annual Reports")

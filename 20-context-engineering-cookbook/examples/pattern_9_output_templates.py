@@ -52,11 +52,11 @@ TEXT:
 {raw_text}"""
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=600,
         messages=[{"role": "user", "content": prompt}],
     )
-    raw = response.content[0].text.strip()
+    raw = next(b.text for b in response.content if b.type == "text").strip()
     raw = re.sub(r"```(?:json)?", "", raw).strip().rstrip("`")
     try:
         return json.loads(raw)

@@ -165,11 +165,11 @@ Provide:
 Keep analysis data-driven and specific. Mention actual P/E, ROE numbers."""
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=1500,
         messages=[{"role": "user", "content": prompt}],
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 
 def print_table(stocks: List[Dict[str, Any]]) -> None:

@@ -101,11 +101,11 @@ Give: (1) Whether this is a beat or miss and by how much, (2) What this means fo
 Keep it under 120 words, plain text, no headers."""
     
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=256,
         messages=[{"role": "user", "content": prompt}]
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 def send_telegram(message: str) -> None:
     """Send a message via Telegram bot. Prints to console if not configured."""

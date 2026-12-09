@@ -51,11 +51,11 @@ QUESTION: {question}
 Answer in 150 words max. Cite which priority level your key facts come from."""
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=400,
         messages=[{"role": "user", "content": prompt}],
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 
 def main():

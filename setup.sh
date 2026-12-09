@@ -72,7 +72,7 @@ if [ -n "${ANTHROPIC_API_KEY}" ] && command -v python3 &>/dev/null; then
 import urllib.request, json, os, sys
 req = urllib.request.Request(
     'https://api.anthropic.com/v1/messages',
-    data=json.dumps({'model':'claude-haiku-4-5-20251001','max_tokens':10,'messages':[{'role':'user','content':'hi'}]}).encode(),
+    data=json.dumps({'model':'claude-haiku-5-5','max_tokens':10,'messages':[{'role':'user','content':'hi'}]}).encode(),
     headers={'x-api-key': os.environ['ANTHROPIC_API_KEY'], 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
     method='POST'
 )

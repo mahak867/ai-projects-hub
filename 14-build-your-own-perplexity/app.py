@@ -165,7 +165,7 @@ Instructions:
 
         claude_client = anthropic.Anthropic(api_key=api_key)
         with claude_client.messages.stream(
-            model="claude-sonnet-4-20250514",
+            model="claude-sonnet-5-5",
             max_tokens=1500,
             system=system,
             messages=[{"role": "user", "content": query}],
