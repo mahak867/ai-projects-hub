@@ -128,9 +128,12 @@ Keep code simple. Use only pandas, no matplotlib."""
                     ),
                 }],
             )
+            interpretation = next(
+                b.text for b in interpret_response.content if b.type == "text"
+            )
             return (
                 f"**Analysis Output:**\n```\n{output[:2000]}\n```\n\n"
-                f"**Interpretation:**\n{next(b.text for b in interpret_response.content if b.type == "text")}"
+                f"**Interpretation:**\n{interpretation}"
             )
 
     return full_response
