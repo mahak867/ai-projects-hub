@@ -35,14 +35,14 @@ def call_agent(role: str, system: str, prompt: str, context: str = "") -> str:
         ]
     
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=3000,
         system=system,
         messages=messages
     )
     elapsed = time.time() - start
     print(f"   Done in {elapsed:.1f}s ({response.usage.output_tokens} tokens)")
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 def research(topic: str, depth: str = "standard") -> dict:
     """Run the full 3-agent research pipeline and return all outputs."""

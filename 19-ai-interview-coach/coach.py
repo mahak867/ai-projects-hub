@@ -54,7 +54,7 @@ def generate_question(
     """
     asked_str = "\n".join(asked[-5:]) if asked else "None yet"
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=300,
         messages=[{
             "role": "user",
@@ -67,7 +67,7 @@ Already asked (do not repeat these):
 Return ONLY the question text, nothing else.""",
         }],
     )
-    return response.content[0].text.strip()
+    return next(b.text for b in response.content if b.type == "text").strip()
 
 
 def evaluate_answer(
@@ -94,7 +94,7 @@ def evaluate_answer(
         ValueError: If Claude returns invalid JSON
     """
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=1000,
         messages=[{
             "role": "user",
@@ -120,7 +120,7 @@ Return ONLY valid JSON.""",
         }],
     )
 
-    raw = response.content[0].text.strip()
+    raw = next(b.text for b in response.content if b.type == "text").strip()
     if raw.startswith("```"):
         raw = raw.split("```")[1]
         if raw.startswith("json"):
@@ -243,8 +243,8 @@ Provide:
 
             with st.spinner("Generating report..."):
                 r = api_client.messages.create(
-                    model="claude-sonnet-4-20250514",
+                    model="claude-sonnet-5-5",
                     max_tokens=800,
                     messages=[{"role": "user", "content": report_prompt}],
                 )
-            st.markdown(r.content[0].text)
+            st.markdown(next(b.text for b in r.content if b.type == "text"))

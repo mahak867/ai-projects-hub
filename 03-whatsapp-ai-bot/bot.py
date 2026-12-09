@@ -152,12 +152,12 @@ def webhook() -> str:
 
     # Call Claude
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=512,
         system=SYSTEM,
         messages=trimmed,
     )
-    reply: str = response.content[0].text
+    reply: str = next(b.text for b in response.content if b.type == "text")
     trimmed.append({"role": "assistant", "content": reply})
     _save_history(from_number, trimmed)
 

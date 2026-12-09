@@ -137,7 +137,7 @@ Create organized notes with headers, subheadings, and key concepts.""",
     }
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=2048,
         messages=[{"role": "user", "content": prompts[style]}],
     )
@@ -146,7 +146,7 @@ Create organized notes with headers, subheadings, and key concepts.""",
         "title": title,
         "url": url,
         "style": style,
-        "summary": response.content[0].text,
+        "summary": next(b.text for b in response.content if b.type == "text"),
         "transcript_length": len(transcript),
     }
 

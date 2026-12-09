@@ -32,7 +32,7 @@ def extract_stock_data(text: str) -> Dict[str, object]:
         ValueError: If Claude returns invalid JSON
     """
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=400,
         messages=[{
             "role": "user",
@@ -43,7 +43,7 @@ Return ONLY valid JSON — no preamble, no markdown fences:
 TEXT: {text}""",
         }],
     )
-    raw = response.content[0].text.strip()
+    raw = next(b.text for b in response.content if b.type == "text").strip()
     if raw.startswith("```"):
         raw = raw.split("```")[1].lstrip("json").strip()
     try:

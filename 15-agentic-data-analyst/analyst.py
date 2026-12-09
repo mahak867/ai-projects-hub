@@ -105,12 +105,12 @@ After the code, provide a plain-text summary of what the analysis reveals.
 Keep code simple. Use only pandas, no matplotlib."""
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=2000,
         messages=[{"role": "user", "content": prompt}],
     )
 
-    full_response = response.content[0].text
+    full_response = next(b.text for b in response.content if b.type == "text")
 
     if "```python" in full_response:
         code = full_response.split("```python")[1].split("```")[0].strip()
@@ -118,7 +118,7 @@ Keep code simple. Use only pandas, no matplotlib."""
 
         if output.strip():
             interpret_response = client.messages.create(
-                model="claude-sonnet-4-20250514",
+                model="claude-sonnet-5-5",
                 max_tokens=800,
                 messages=[{
                     "role": "user",
@@ -128,9 +128,12 @@ Keep code simple. Use only pandas, no matplotlib."""
                     ),
                 }],
             )
+            interpretation = next(
+                b.text for b in interpret_response.content if b.type == "text"
+            )
             return (
                 f"**Analysis Output:**\n```\n{output[:2000]}\n```\n\n"
-                f"**Interpretation:**\n{interpret_response.content[0].text}"
+                f"**Interpretation:**\n{interpretation}"
             )
 
     return full_response

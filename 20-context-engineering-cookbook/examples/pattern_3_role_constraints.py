@@ -42,12 +42,12 @@ CONSTRAINTS — you MUST follow these:
 6. If asked about options/derivatives, explain risk first before anything else"""
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=500,
         system=system,
         messages=[{"role": "user", "content": question}],
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == "text")
 
 
 def main():

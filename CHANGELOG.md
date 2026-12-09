@@ -7,6 +7,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- All projects now use `claude-sonnet-5-5` (was `claude-sonnet-4-20250514` / `claude-sonnet-4-5`); `setup.sh` key check uses `claude-haiku-5-5`
+- Project 10: moved to the GA `computer_toolset_20260801` (no beta header), `bash_20250124`, `text_editor_20250728`; agent loop handles member tool calls and echoes `toolset_name`
+- Text extraction no longer assumes `content[0]` is a text block (adaptive thinking can return a thinking block first)
+- Project 07: pinned `mcp<2` (server.py uses the 1.x decorator API)
+
+### Added
+- `tests/test_smoke.py` (compile + import + helper tests) and a `pytest-smoke` CI job
+
+## [Unreleased]
+
 ### Planned
 - Streamlit Cloud one-click deploy buttons for projects 01, 05, 14, 15, 19
 - Docker support for all CLI projects

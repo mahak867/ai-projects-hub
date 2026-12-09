@@ -113,6 +113,28 @@ jobs:
           print("✓", entry, "— imports OK")
           PYEOF
 
+  pytest-smoke:
+    name: Pytest smoke tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install --quiet pytest -r 07-claude-mcp-financial-analyst/requirements.txt \
+            -r 08-multi-agent-research/requirements.txt -r 10-computer-use-demo/requirements.txt \
+            -r 11-ai-code-reviewer/requirements.txt -r 18-document-intelligence/requirements.txt
+
+      - name: Run pytest
+        run: python -m pytest tests -q -rs
+
   security-check:
     name: Security Check
     runs-on: ubuntu-latest

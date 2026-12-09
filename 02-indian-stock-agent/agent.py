@@ -272,7 +272,7 @@ BAJFINANCE.NS, HINDUNILVR.NS, ADANIENT.NS, TATAMOTORS.NS, NIFTY50 (^NSEI)"""
 
     while True:
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model="claude-sonnet-5-5",
             max_tokens=2048,
             system=system,
             tools=tools,
