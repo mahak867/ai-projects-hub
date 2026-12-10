@@ -78,7 +78,7 @@ When answering:
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=1024,
+        max_tokens=16000,
         system=system,
         messages=messages,
     )

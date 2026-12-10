@@ -38,7 +38,7 @@ def generate_market_commentary(topic: str) -> str:
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=600,
+        max_tokens=16000,
         system=system,
         messages=[{"role": "user", "content": f"Write a 150-word market commentary on: {topic}"}],
     )

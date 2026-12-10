@@ -145,7 +145,7 @@ def query(question: str, companies: list[str] = None, years: list[str] = None,
     
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=1500,
+        max_tokens=16000,
         system="""You are a financial analyst expert on Indian companies. 
 Answer questions based ONLY on the provided annual report excerpts.
 Always cite which company and year your information comes from.

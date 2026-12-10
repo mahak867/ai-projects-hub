@@ -30,7 +30,7 @@ DOCUMENT:
 
 Return ONLY valid JSON matching the schema exactly. Use null for missing fields."""
 
-    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=2000,
+    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=16000,
         messages=[{"role": "user", "content": prompt}])
     raw = next(b.text for b in r.content if b.type == "text").strip()
     if raw.startswith("```"):
@@ -57,7 +57,7 @@ Provide:
 
 Be specific with numbers and facts."""
 
-    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=2000,
+    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=16000,
         messages=[{"role": "user", "content": prompt}])
     return next(b.text for b in r.content if b.type == "text")
 

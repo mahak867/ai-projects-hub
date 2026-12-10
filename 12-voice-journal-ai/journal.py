@@ -106,7 +106,7 @@ Return ONLY valid JSON."""
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=800,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -204,7 +204,7 @@ Be warm, insightful, and specific."""
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=800,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompt}]
     )
 

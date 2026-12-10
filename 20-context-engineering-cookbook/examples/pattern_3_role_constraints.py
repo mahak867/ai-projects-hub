@@ -43,7 +43,7 @@ CONSTRAINTS — you MUST follow these:
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=500,
+        max_tokens=16000,
         system=system,
         messages=[{"role": "user", "content": question}],
     )

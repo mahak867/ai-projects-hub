@@ -106,7 +106,7 @@ Keep code simple. Use only pandas, no matplotlib."""
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=2000,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompt}],
     )
 
@@ -119,7 +119,7 @@ Keep code simple. Use only pandas, no matplotlib."""
         if output.strip():
             interpret_response = client.messages.create(
                 model="claude-sonnet-5-5",
-                max_tokens=800,
+                max_tokens=16000,
                 messages=[{
                     "role": "user",
                     "content": (
