@@ -46,7 +46,7 @@ Respond with JSON only:
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=500,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompt}],
     )
     raw = next(b.text for b in response.content if b.type == "text").strip()

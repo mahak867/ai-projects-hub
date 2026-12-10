@@ -153,7 +153,7 @@ def webhook() -> str:
     # Call Claude
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=512,
+        max_tokens=16000,
         system=SYSTEM,
         messages=trimmed,
     )

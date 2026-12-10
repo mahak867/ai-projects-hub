@@ -33,7 +33,7 @@ def extract_stock_data(text: str) -> Dict[str, object]:
     """
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=400,
+        max_tokens=16000,
         messages=[{
             "role": "user",
             "content": f"""Extract stock information from the text below.

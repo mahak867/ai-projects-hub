@@ -95,7 +95,7 @@ Return ONLY valid JSON, no other text."""
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=2048,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompt}],
     )
 

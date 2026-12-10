@@ -102,7 +102,7 @@ Keep it under 120 words, plain text, no headers."""
     
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=256,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompt}]
     )
     return next(b.text for b in response.content if b.type == "text")

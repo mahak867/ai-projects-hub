@@ -55,7 +55,7 @@ QUESTION: {question}"""
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=400,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompt}],
     )
     return next(b.text for b in response.content if b.type == "text")

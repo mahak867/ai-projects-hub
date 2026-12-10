@@ -88,7 +88,7 @@ def computer_use_task(task: str, max_iterations: int = 10) -> str:
     for i in range(max_iterations):
         response = client.messages.create(
             model="claude-sonnet-5-5",
-            max_tokens=4096,
+            max_tokens=16000,
             tools=tools,
             messages=messages,
         )

@@ -55,7 +55,7 @@ def generate_question(
     asked_str = "\n".join(asked[-5:]) if asked else "None yet"
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=300,
+        max_tokens=16000,
         messages=[{
             "role": "user",
             "content": f"""Generate one {q_type} interview question for a {difficulty} {role} position.
@@ -95,7 +95,7 @@ def evaluate_answer(
     """
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=1000,
+        max_tokens=16000,
         messages=[{
             "role": "user",
             "content": f"""Evaluate this interview answer for a {role} position.
@@ -244,7 +244,7 @@ Provide:
             with st.spinner("Generating report..."):
                 r = api_client.messages.create(
                     model="claude-sonnet-5-5",
-                    max_tokens=800,
+                    max_tokens=16000,
                     messages=[{"role": "user", "content": report_prompt}],
                 )
             st.markdown(next(b.text for b in r.content if b.type == "text"))

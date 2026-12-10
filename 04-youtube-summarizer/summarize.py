@@ -138,7 +138,7 @@ Create organized notes with headers, subheadings, and key concepts.""",
 
     response = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=2048,
+        max_tokens=16000,
         messages=[{"role": "user", "content": prompts[style]}],
     )
 

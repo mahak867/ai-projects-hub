@@ -33,7 +33,7 @@ def analyze_with_critique(question: str) -> str:
     # Pass 1: Initial answer
     r1 = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=600,
+        max_tokens=16000,
         messages=[{"role": "user", "content": question}],
     )
     initial = next(b.text for b in r1.content if b.type == "text")
@@ -41,7 +41,7 @@ def analyze_with_critique(question: str) -> str:
     # Pass 2: Self-critique
     r2 = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=400,
+        max_tokens=16000,
         messages=[
             {"role": "user", "content": question},
             {"role": "assistant", "content": initial},
@@ -60,7 +60,7 @@ def analyze_with_critique(question: str) -> str:
     # Pass 3: Revised answer
     r3 = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=800,
+        max_tokens=16000,
         messages=[{
             "role": "user",
             "content": (
